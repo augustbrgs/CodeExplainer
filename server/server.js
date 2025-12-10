@@ -21,7 +21,7 @@ const limiter = ratelimit({
 app.use(limiter);
 app.use(express.json({limit: '10mb'}));
 
-const API_KEY = process.env.OPEN_AI_API_KEY
+const API_KEY = process.env.OPENAI_API_KEY
 const client = new OpenAI({
     baseURL: 'https://api.openai.com/v1',
     apiKey: API_KEY
@@ -42,7 +42,7 @@ app.post('/api/explain-code', async (req, res) => {
     });
 
     const response = await client.chat.completions.create({
-      model: "GPT-5-nano",
+      model: "gpt-3.5-turbo",
       messages, 
       temperature: 0.3, //controle a aleatoriadade e criatividade das respostas. números baixos são respostas mais diretas e previsiveis, temperaturas mais altas são respostas mais aleeatorias e 'criativas'
       max_tokens: 800, //limite do tamanho da resposta, sendo 1 token +/- = 4 char 
